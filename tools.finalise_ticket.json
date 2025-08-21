@@ -1,0 +1,17 @@
+{
+  "name": "finalise_ticket",
+  "description": "Finalize the booking ticket: notify staff via Slack + SMS with all collected information. Staff will then enter the booking into Kitomba and send confirmation SMS to the customer. Call this only after confirming all booking details with the customer.",
+  "method": "POST",
+  "url": "https://YOUR_DEPLOY_URL/tool/finalise_ticket",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "call_id": {
+        "type": "string",
+        "description": "The unique call identifier from Vapi - must match the call_id used in save_booking"
+      }
+    },
+    "required": ["call_id"],
+    "additionalProperties": false
+  }
+}

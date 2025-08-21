@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ai-gazza
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: TIMEZONE
+        value: Australia/Brisbane
+      - key: SALON_NAME
+        value: INCH
+      - key: AGENT_NAME
+        value: AI Gazza
+      - key: OPENING_HOURS_JSON
+        value: '{"tue":[9,18],"wed":[9,18],"thu":[9,18],"fri":[9,18],"sat":[8,14]}'

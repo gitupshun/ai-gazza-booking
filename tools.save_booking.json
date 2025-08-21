@@ -1,0 +1,161 @@
+{
+  "name": "save_booking",
+  "description": "Store/update any known booking fields for this call. Call this whenever you capture or confirm any detail (intent, name, mobile, service, etc.). Omit unknowns - only include fields you have confirmed.",
+  "method": "POST",
+  "url": "https://YOUR_DEPLOY_URL/tool/save_booking",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "call_id": {
+        "type": "string",
+        "description": "The unique call identifier from Vapi"
+      },
+      "caller_name": {
+        "type": "string",
+        "description": "Customer's name"
+      },
+      "mobile": {
+        "type": "string",
+        "description": "Customer's mobile phone number"
+      },
+      "sms_ok": {
+        "type": "boolean",
+        "description": "Whether customer agrees to receive SMS confirmations"
+      },
+      "intent": {
+        "type": "string",
+        "enum": ["book", "reschedule", "cancel", "prices", "hours", "directions", "gift", "human", "other"],
+        "description": "Primary intent of the call"
+      },
+      "service": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Cut", "Restyle Cut", "Mens Cut", "Kids Cut", "Blow-dry",
+            "Colour – Roots", "Colour – Full", "Foils – Partial", "Foils – Full",
+            "Toner", "Treatment", "Up-do", "Beard Trim", "Styling", "Other"
+          ]
+        },
+        "description": "Services requested (can be multiple, e.g. ['Cut', 'Colour – Roots'])"
+      },
+      "hair_length": {
+        "type": "string",
+        "enum": ["Short", "Medium", "Long", "Extra-long", "Not sure"],
+        "description": "Customer's hair length"
+      },
+      "hair_texture": {
+        "type": "string",
+        "enum": ["Straight", "Wavy", "Curly", "Coily", "Mixed", "Not sure"],
+        "description": "Customer's hair texture - crucial for stylist preparation"
+      },
+      "style_preferences": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Down", "Up-do", "Half-up", "Braids", "Extensions",
+            "Ponytail", "Bun", "Loose waves", "Straight", "Natural", "Other"
+          ]
+        },
+        "description": "Preferred styling options"
+      },
+      "hair_concerns": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Frizz control", "Volume", "Damage repair", "Color maintenance",
+            "Thinning hair", "Oily roots", "Dry ends", "Grey coverage", "None"
+          ]
+        },
+        "description": "Hair concerns to address during appointment"
+      },
+      "client_history": {
+        "type": "string",
+        "enum": ["First time here", "Regular client", "Used to come here", "Recommended by friend"],
+        "description": "Customer's history with the salon"
+      },
+      "stylist_pref": {
+        "type": "string",
+        "enum": ["Anyone", "Owner-Lead", "Senior", "Emerging", "Specific Name"],
+        "description": "Stylist preference"
+      },
+      "stylist_name": {
+        "type": "string",
+        "description": "Specific stylist name if stylist_pref is 'Specific Name'"
+      },
+      "date_pref": {
+        "type": "string",
+        "description": "Preferred date in natural language (e.g. 'Thursday', 'tomorrow', 'next week')"
+      },
+      "time_pref": {
+        "type": "string",
+        "enum": ["Morning", "Midday", "Afternoon", "After-work", "Any"],
+        "description": "General time preference"
+      },
+      "time_bucket": {
+        "type": "string",
+        "enum": ["Morning", "Midday", "Afternoon", "After-work", "Sat-AM", "Any"],
+        "description": "Specific time bucket for scheduling"
+      },
+      "second_choice_bucket": {
+        "type": "string",
+        "enum": ["Morning", "Midday", "Afternoon", "After-work", "Sat-AM", "Any"],
+        "description": "Alternative time bucket if first choice unavailable"
+      },
+      "second_choice_day": {
+        "type": "string",
+        "description": "Alternative day if first choice unavailable"
+      },
+      "tolerance": {
+        "type": "string",
+        "enum": ["Exact", "±30m", "±2h", "Any"],
+        "description": "How flexible the customer is with timing"
+      },
+      "notes": {
+        "type": "string",
+        "description": "Any additional notes or special requests"
+      },
+      "accessibility_needs": {
+        "type": "string",
+        "description": "Any accessibility requirements or special needs"
+      },
+      "existing_date": {
+        "type": "string",
+        "description": "For reschedules/cancellations: current appointment date"
+      },
+      "existing_time": {
+        "type": "string",
+        "description": "For reschedules/cancellations: current appointment time"
+      },
+      "reason": {
+        "type": "string",
+        "description": "Reason for reschedule or cancellation"
+      },
+      "hours_notice": {
+        "type": "string",
+        "enum": ["outside_hours_now", "inside_hours_now"],
+        "description": "Whether call was made during business hours (auto-set by server)"
+      },
+      "transcript_url": {
+        "type": "string",
+        "description": "URL to call transcript for staff reference"
+      },
+      "price_list_requested": {
+        "type": "boolean",
+        "description": "Whether customer requested price information"
+      },
+      "directions_requested": {
+        "type": "boolean",
+        "description": "Whether customer requested directions/location info"
+      },
+      "parking_help_requested": {
+        "type": "boolean",
+        "description": "Whether customer needs parking assistance"
+      }
+    },
+    "required": ["call_id"],
+    "additionalProperties": false
+  }
+}
